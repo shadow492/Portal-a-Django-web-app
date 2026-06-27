@@ -1,0 +1,89 @@
+/* browse.css — browse/items page layout, sidebar, search */
+
+.browse-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 680px) {
+  .browse-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Sidebar ──────────────────────────────────────────────── */
+.sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 76px;
+}
+
+.sidebar__label {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-subtle);
+  margin-bottom: 8px;
+}
+
+.sidebar hr {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 14px 0;
+}
+
+/* ── Search bar ───────────────────────────────────────────── */
+.search-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.search-row input {
+  font-size: .85rem;
+  padding: 8px 11px;
+}
+
+.search-row .btn {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-size: .82rem;
+}
+
+/* ── Category list in sidebar ─────────────────────────────── */
+.filter-list { display: flex; flex-direction: column; gap: 2px; }
+
+.filter-list a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: .875rem;
+  color: var(--text-muted);
+  transition: background .12s, color .12s;
+}
+
+.filter-list a:hover { background: var(--bg); color: var(--text); }
+
+.filter-list .active a {
+  background: var(--brand-bg);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* ── Results header ───────────────────────────────────────── */
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.results-count {
+  font-size: .85rem;
+  color: var(--text-muted);
+}

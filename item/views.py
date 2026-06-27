@@ -1,6 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import render, get_object_or_404, redirect
+from django.views.decorators.cache import never_cache
 
 from .forms import NewItemForm, EditItemForm
 from .models import Category, Item
@@ -33,6 +34,7 @@ def detail(request, pk):
         'related_items': related_items
     })
 
+@never_cache
 @login_required
 def new(request):
     if request.method == 'POST':
@@ -52,6 +54,7 @@ def new(request):
         'title': 'New item',
     })
 
+@never_cache
 @login_required
 def edit(request, pk):
     item = get_object_or_404(Item, pk=pk, created_by=request.user)

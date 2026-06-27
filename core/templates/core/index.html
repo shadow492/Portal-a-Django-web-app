@@ -1,43 +1,57 @@
 {% extends 'core/base.html' %}
+{% load static %}
 
 {% block title %}Welcome{% endblock %}
 
 {% block content %}
-    <div class="mt-6 px-6 py-12 bg-gray-100 rounded-xl">
-        <h2 class="mb-12 text-2xl text-center">Newest items</h2>
 
-        <div class="grid grid-cols-3 gap-3">
-            {% for item in items %}
-                <div>
-                    <a href="{% url 'item:detail' item.id %}">
-                        <div>
-                            <img src="{{ item.image.url }}" class="rounded-t-xl">
-                        </div>
-
-                        <div class="p-6 bg-white rounded-b-xl">
-                            <h2 class="text-2xl">{{ item.name }}</h2>
-                            <p class="text-gray-500">Price: {{ item.price }}</p>
-                        </div>
-                    </a>
-                </div>
-            {% endfor %}
+<div class="hero">
+    <div class="hero__text">
+        <h1>Buy &amp; sell<br>locally.</h1>
+        <p>Discover great deals listed by people in your community. No fees, no fuss.</p>
+        <div class="hero__actions">
+            <a href="{% url 'item:items' %}" class="btn btn-primary">Browse listings</a>
+            <a href="{% url 'item:new' %}" class="btn btn-ghost">Sell something</a>
         </div>
     </div>
-
-    <div class="mt-6 px-6 py-12 bg-gray-100 rounded-xl">
-        <h2 class="mb-12 text-2xl text-center">Categories</h2>
-
-        <div class="grid grid-cols-3 gap-3">
-            {% for category in categories %}
-                <div>
-                    <a href="#">
-                        <div class="p-6 bg-white rounded-b-xl">
-                            <h2 class="text-2xl">{{ category.name }}</h2>
-                            <p class="text-gray-500">{{ category.items.count }} items</p>
-                        </div>
-                    </a>
-                </div>
-            {% endfor %}
-        </div>
+    <div class="hero__stat">
+        <span class="hero__stat-number">{{ items|length }}</span>
+        <span class="hero__stat-label">Items listed</span>
     </div>
+</div>
+
+<div class="section">
+    <div class="section__header">
+        <span class="section__title">Newest listings</span>
+        <a href="{% url 'item:items' %}" class="btn btn-ghost btn-sm">View all</a>
+    </div>
+    <div class="grid-3">
+        {% for item in items %}
+            <a href="{% url 'item:detail' item.id %}" class="card">
+                <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'img/no-image.svg' %}{% endif %}" alt="{{ item.name }}" class="card__image">
+                <div class="card__body">
+                    <p class="card__title">{{ item.name }}</p>
+                    <p class="card__price">${{ item.price }}</p>
+                </div>
+            </a>
+        {% empty %}
+            <p class="empty-state" style="grid-column:1/-1">No items yet — be the first to list one.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="section">
+    <div class="section__header">
+        <span class="section__title">Categories</span>
+    </div>
+    <div class="grid-3">
+        {% for category in categories %}
+            <a href="{% url 'item:items' %}?category={{ category.id }}" class="category-card">
+                <h2>{{ category.name }}</h2>
+                <p>{{ category.items.count }} item{{ category.items.count|pluralize }}</p>
+            </a>
+        {% endfor %}
+    </div>
+</div>
+
 {% endblock %}

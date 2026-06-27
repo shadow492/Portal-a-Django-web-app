@@ -1,28 +1,31 @@
 {% extends 'core/base.html' %}
+{% load static %}
 
 {% block title %}Inbox{% endblock %}
 
 {% block content %}
-<h1 class="mb-6 text-3xl">Inbox</h1>
 
-<div class="space-y-6">
+<h1 class="page-title">Inbox</h1>
+
+<div class="inbox-list">
     {% for conversation in conversations %}
         <a href="{% url 'conversation:detail' conversation.id %}">
-            <div class="p-6 flex bg-gray-100 rounded-xl">
-                <div class="pr-6">
-                    <img src="{{ conversation.item.image.url }}" class="w-20 rounded-xl">
-                </div>
-
-                <div>
+            <div class="inbox-item">
+                <img src="{% if conversation.item.image %}{{ conversation.item.image.url }}{% else %}{% static 'img/no-image.svg' %}{% endif %}" alt="{{ conversation.item.name }}" class="inbox-item__thumbnail">
+                <div class="inbox-item__body">
                     {% for member in conversation.members.all %}
                         {% if member != request.user %}
-                            <p class="mb-4"><strong>{{ member.username }}</strong> | {{ conversation.modified_at }}</p>
-                            <p>{{ conversation.item.name }}</p>
+                            <p class="inbox-item__name">{{ member.username }}</p>
+                            <p class="inbox-item__sub">Re: {{ conversation.item.name }}</p>
                         {% endif %}
                     {% endfor %}
                 </div>
+                <span class="inbox-item__time">{{ conversation.modified_at|date:"M j" }}</span>
             </div>
         </a>
+    {% empty %}
+        <p class="empty-state">Your inbox is empty.</p>
     {% endfor %}
 </div>
+
 {% endblock %}

@@ -1,53 +1,54 @@
 {% extends 'core/base.html' %}
+{% load static %}
 
-{% block title %}Items{% endblock %}
+{% block title %}Browse{% endblock %}
 
 {% block content %}
-    <div class="pb-6 grid grid-cols-4 gap-4 bg-gray-100">
-        <div class="col-span-1">
-            <form method="get" action="{% url 'item:items' %}">
-                <input name="query" class="w-full py-4 px-6 border rounded-xl" type="text" value="{{ query }}" placeholder="Find a bike, a chair or car...">
 
-                <button class="mt-2 py-4 px-8 text-lg bg-teal-500 text-white rounded-xl">Search</button>
-            </form>
+<div class="browse-layout">
+    <aside class="sidebar">
+        <form method="get" action="{% url 'item:items' %}">
+            <p class="sidebar__label">Search</p>
+            <div class="search-row">
+                <input name="query" type="text" value="{{ query }}" placeholder="Search...">
+                <button type="submit" class="btn btn-primary">Go</button>
+            </div>
 
-            <hr class="my-6">
+            <hr>
 
-            <p class="font-semibold">Categories</p>
-
-            <ul>
+            <p class="sidebar__label">Category</p>
+            <ul class="filter-list">
                 {% for category in categories %}
-                    <li class="py-2 px-2 rounded-xl{% if category.id == category_id %} bg-gray-200{% endif %}">
+                    <li class="{% if category.id == category_id %}active{% endif %}">
                         <a href="{% url 'item:items' %}?query={{ query }}&category={{ category.id }}">{{ category.name }}</a>
                     </li>
                 {% endfor %}
             </ul>
 
-            <hr class="my-6">
+            <hr>
 
-            <p class="font-semibold">Clear filters</p>
+            <a href="{% url 'item:items' %}" class="btn btn-ghost" style="width:100%;text-align:center;font-size:.82rem;">Clear filters</a>
+        </form>
+    </aside>
 
-            <ul>
-                <li><a href="{% url 'item:items' %}" class="mt-2 py-4 px-8 inline-block bg-yellow-500 text-lg rounded-xl text-white">Clear</a>
+    <div>
+        <div class="results-header">
+            <span class="results-count">{{ items|length }} result{{ items|length|pluralize }}</span>
         </div>
-
-        <div class="col-span-3">
-            <div class="grid grid-cols-3 gap-3">
-                {% for item in items %}
-                    <div>
-                        <a href="{% url 'item:detail' item.id %}">
-                            <div>
-                                <img src="{{ item.image.url }}" class="rounded-t-xl">
-                            </div>
-    
-                            <div class="p-6 bg-white rounded-b-xl">
-                                <h2 class="text-2xl">{{ item.name }}</h2>
-                                <p class="text-gray-500">Price: {{ item.price }}</p>
-                            </div>
-                        </a>
+        <div class="grid-3">
+            {% for item in items %}
+                <a href="{% url 'item:detail' item.id %}" class="card">
+                    <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'img/no-image.svg' %}{% endif %}" alt="{{ item.name }}" class="card__image">
+                    <div class="card__body">
+                        <p class="card__title">{{ item.name }}</p>
+                        <p class="card__price">${{ item.price }}</p>
                     </div>
-                {% endfor %}
-            </div>
+                </a>
+            {% empty %}
+                <p class="empty-state" style="grid-column:1/-1">No items match your search.</p>
+            {% endfor %}
         </div>
     </div>
+</div>
+
 {% endblock %}

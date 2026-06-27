@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.views.decorators.cache import never_cache
 
 from item.models import Category, Item
 
@@ -16,6 +17,7 @@ def index(request):
 def contact(request):
     return render(request, 'core/contact.html')
 
+@never_cache
 def signup(request):
     if request.method == 'POST':
         form = SignupForm(request.POST)

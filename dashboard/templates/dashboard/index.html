@@ -1,26 +1,30 @@
 {% extends 'core/base.html' %}
+{% load static %}
 
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
-    <div class="mt-6 px-6 py-12 bg-gray-100 rounded-xl">
-        <h2 class="mb-12 text-2xl text-center">My items</h2>
 
-        <div class="grid grid-cols-3 gap-3">
-            {% for item in items %}
-                <div>
-                    <a href="{% url 'item:detail' item.id %}">
-                        <div>
-                            <img src="{{ item.image.url }}" class="rounded-t-xl">
-                        </div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;">
+    <h1 class="page-title" style="margin-bottom:0">My listings</h1>
+    <a href="{% url 'item:new' %}" class="btn btn-primary btn-sm">+ New listing</a>
+</div>
 
-                        <div class="p-6 bg-white rounded-b-xl">
-                            <h2 class="text-2xl">{{ item.name }}</h2>
-                            <p class="text-gray-500">Price: {{ item.price }}</p>
-                        </div>
-                    </a>
-                </div>
-            {% endfor %}
-        </div>
-    </div>
+<div class="grid-3">
+    {% for item in items %}
+        <a href="{% url 'item:detail' item.id %}" class="card">
+            <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'img/no-image.svg' %}{% endif %}" alt="{{ item.name }}" class="card__image">
+            <div class="card__body">
+                <p class="card__title">{{ item.name }}</p>
+                <p class="card__price">${{ item.price }}</p>
+            </div>
+        </a>
+    {% empty %}
+        <p class="empty-state" style="grid-column:1/-1">
+            You haven't listed anything yet.<br>
+            <a href="{% url 'item:new' %}" style="color:var(--brand);font-weight:600;">List your first item →</a>
+        </p>
+    {% endfor %}
+</div>
+
 {% endblock %}

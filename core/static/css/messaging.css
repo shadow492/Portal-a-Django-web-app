@@ -1,0 +1,101 @@
+/* messaging.css — inbox list and conversation thread */
+
+/* ── Inbox ────────────────────────────────────────────────── */
+.inbox-list { display: flex; flex-direction: column; gap: 6px; }
+
+.inbox-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  transition: border-color .12s, background .12s;
+  cursor: pointer;
+}
+
+.inbox-item:hover {
+  background: var(--bg);
+  border-color: #a3a3a3;
+}
+
+.inbox-item__thumbnail {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+}
+
+.inbox-item__body { flex: 1; min-width: 0; }
+
+.inbox-item__name {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.inbox-item__sub {
+  font-size: .8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inbox-item__time {
+  font-size: .75rem;
+  color: var(--text-subtle);
+  flex-shrink: 0;
+}
+
+/* ── Conversation thread ──────────────────────────────────── */
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.message {
+  max-width: 65%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.message--mine {
+  background: var(--brand);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 3px;
+}
+
+.message--theirs {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  color: var(--text);
+  border-bottom-left-radius: 3px;
+}
+
+.message__author {
+  font-size: .73rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  opacity: .65;
+}
+
+/* ── Reply form ───────────────────────────────────────────── */
+.reply-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  max-width: 640px;
+}

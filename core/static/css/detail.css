@@ -1,0 +1,104 @@
+/* detail.css — item detail page */
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 680px) {
+  .detail-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Image ────────────────────────────────────────────────── */
+.detail-image {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+/* ── Info panel ───────────────────────────────────────────── */
+.detail-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-panel h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -.4px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.detail-price {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--brand);
+  margin: 14px 0;
+  letter-spacing: -.5px;
+}
+
+.detail-meta {
+  font-size: .875rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.detail-meta strong { color: var(--text); font-weight: 600; }
+
+.detail-divider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 18px 0;
+}
+
+.detail-description {
+  font-size: .9rem;
+  line-height: 1.75;
+  color: #404040;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+/* ── Owner notice ─────────────────────────────────────────── */
+.owner-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-top: 14px;
+  font-size: .85rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* ── Related items ────────────────────────────────────────── */
+.related-section {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-light);
+}
+
+.related-section h2 {
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}

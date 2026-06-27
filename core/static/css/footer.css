@@ -1,0 +1,68 @@
+/* footer.css */
+
+.footer {
+  background: #1c1c1c;
+  color: #a3a3a3;
+  padding: 44px 28px 32px;
+  margin-top: auto;
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto 32px;
+}
+
+.footer__logo {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.4px;
+  margin-bottom: 10px;
+}
+
+.footer__about {
+  font-size: .875rem;
+  line-height: 1.75;
+  color: #737373;
+  max-width: 340px;
+}
+
+.footer__heading {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: #737373;
+  margin-bottom: 14px;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.footer__links a {
+  font-size: .875rem;
+  color: #a3a3a3;
+  transition: color .12s;
+}
+
+.footer__links a:hover { color: #fff; }
+
+.footer__bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid #2a2a2a;
+  font-size: .78rem;
+  color: #525252;
+}
+
+@media (max-width: 560px) {
+  .footer__inner { grid-template-columns: 1fr; gap: 28px; }
+}
